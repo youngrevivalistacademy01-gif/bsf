@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Blackspot Advocate | BGF</title>
+    <!-- Premium Cinematic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2 family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Brand Vector CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* 🎨 DESIGN VARIABLES */
+        :root {
+            --bg-void: #050507;
+            --card-glass: rgba(16, 16, 20, 0.7);
+            --text-pure: #ffffff;
+            --text-muted: #8e8e93;
+            --neon-spirit: #00e5ff;
+            --neon-warfare: #ff3333;
+            --ff-heading: 'Syne', sans-serif;
+            --ff-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-pure);
+            font-family: var(--ff-body);
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* 📱 TACTICAL GRID BACKGROUND EFFECT */
+        .grid-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+            mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+            pointer-events: none;
+        }
+
+        /* HEADER NAV */
+        .portal-nav {
+            position: relative;
+            z-index: 10;
+            padding: 24px 6%;
+        }
+
+        .back-btn {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover { color: var(--neon-spirit); }
+
+        /* PORTAL TITLE HERO */
+        .portal-hero {
+            position: relative;
+            z-index: 5;
+            padding: 20px 6% 30px 6%;
+            text-align: center;
+        }
+
+        .portal-tag {
+            color: var(--neon-warfare);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .portal-title {
+            font-family: var(--ff-heading);
+            font-size: 2.2rem;
+            line-height: 1.1;
+        }
+
+        .portal-title span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--text-pure);
+        }
+
+        /* 🔒 THE COVENANT CREED ARCHITECTURE */
+        .creed-container {
+            position: relative;
+            z-index: 5;
+            padding: 0 6%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .creed-instruction {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .creed-card {
+            background: var(--card-glass);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .creed-checkbox {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: transparent;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .creed-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Active/Checked Creed States */
+        .creed-card.checked {
+            border-color: rgba(0, 229, 255, 0.2);
+            background: rgba(0, 229, 255, 0.02);
+        }
+
+        .creed-card.checked .creed-checkbox {
+            border-color: var(--neon-spirit);
+            background-color: var(--neon-spirit);
+            color: #000;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+        }
+
+        /* 📝 ENLISTMENT FORM AREA (HIDDEN UNTIL CREED UNLOCKED) */
+        .enlistment-zone {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s ease;
+        }
+
+        .enlistment-zone.unlocked {
+            max-height: 1200px;
+            opacity: 1;
+            margin-top: 40px;
+        }
+
+        .form-card {
+            background: linear-gradient(145deg, #0d0d11, #08080a);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 3px solid var(--neon-spirit);
+            border-radius: 24px;
+            padding: 35px 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: #121216;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: var(--text-pure);
+            font-family: var(--ff-body);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--neon-spirit);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.1);
+        }
+
+        /* Custom Phone Input Setup with +234 Prefix integration */
+        .phone-wrapper {
+            display: flex;
+            position: relative;
+        }
+
+        .phone-prefix {
+            background-color: #1a1a22;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            padding: 14px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+
+        .phone-wrapper .form-control {
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* SUBMIT BUTTON KINETICS */
+        .submit-btn {
+            width: 100%;
+            background-color: var(--text-pure);
+            color: var(--bg-void);
+            border: none;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+            background-color: var(--neon-spirit);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.3);
+        }
+
+        /* 🖥️ MEDIA ADJUSTMENTS FOR DESKTOP */
+        @media (min-width: 768px) {
+            .portal-hero { padding: 50px 10% 20px 10%; }
+            .portal-title { font-size: 3.5rem; }
+            .form-card { padding: 45px 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tactical Grid Matrix Background -->
+    <div class="grid-canvas"></div>
+
+    <!-- Nav Bar -->
+    <nav class="portal-nav">
+        <a href="index.html" class="back-btn">
+            <i class="fa-solid fa-chevron-left"></i> HOME
+        </a>
+    </nav>
+
+    <!-- Header Block -->
+    <header class="portal-hero">
+        <span class="portal-tag">Romans 12:2 Deployment</span>
+        <h1 class="portal-title">Join The <span>Blackspot Advocates</span></h1>
+    </header>
+
+    <!-- Main Command Container -->
+    <main class="creed-container">
+        
+        <p class="creed-instruction">Review and accept the core mandate principles to activate the enlistment protocol:</p>
+
+        <!-- Creed Card 1 -->
+        <div class="creed-card" onclick="toggleCreed(this)">
+            <div class="creed-checkbox"><i class="fa-solid fa-check"></i></div>
+            <p class="creed-text">I intentionally refuse to conform to the patterns and impulses of this world system.</p>
+        </div>
+
+        <!-- Creed Card 2 -->
+        <div class="creed-card" onclick="toggleCreed(this)">
+            <div class="creed-checkbox"><i class="fa-solid fa-check"></i></div>
+            <p class="creed-text">I commit to walking in absolute victory over fleshly strongholds through God's undiluted Word.</p>
+        </div>
+
+        <!-- Creed Card 3 -->
+        <div class="creed-card" onclick="toggleCreed(this)">
+            <div class="creed-checkbox"><i class="fa-solid fa-check"></i></div>
+            <p class="creed-text">I answer the call to become an Advocate—raising the banner of purity, renewal, and revival among my generation.</p>
+        </div>
+
+        <!-- ⚡ ENLISTMENT ZONE FORM FRAME (Reveals dynamically) -->
+        <section class="enlistment-zone" id="enlistmentZone">
+            <div class="form-card">
+                <form id="advocateForm" action="https://t.me/+SoVSPhk5OjllMGFk" target="_blank">
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailAddress"> Email</label>
+                        <input type="email" id="emailAddress" class="form-control" placeholder="name@domain.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneNumber">WhatsApp Number</label>
+                        <div class="phone-wrapper">
+                            <span class="phone-prefix">+234</span>
+                            <input type="tel" id="phoneNumber" class="form-control" placeholder="8100000000" pattern="[0-9]{9,10}" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>SUBMIT</span>
+                        <i class="fa-solid fa-jet-fighter"></i>
+                    </button>
+
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 🕹️ PORTAL KINETIC CONTROLLER -->
+    <script>
+        function toggleCreed(cardElement) {
+            // Toggle checked design state on click
+            cardElement.classList.toggle('checked');
+            
+            // Query total cards vs verified cards
+            const allCreeds = document.querySelectorAll('.creed-card');
+            const checkedCreeds = document.querySelectorAll('.creed-card.checked');
+            const enlistmentZone = document.getElementById('enlistmentZone');
+
+            // If all 3 parameters are verified, unlock the submission zone fluidly
+            if (allCreeds.length === checkedCreeds.length) {
+                enlistmentZone.classList.add('unlocked');
+                // Auto scroll smoothly into the form field for smaller mobile screens
+                setTimeout(() => {
+                    enlistmentZone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 300);
+            } else {
+                enlistmentZone.classList.remove('unlocked');
+            }
+        }
+
+        // Action routing handler
+        document.getElementById('advocateForm').addEventListener('submit', function(e) {
+            // Form validation passes naturally, routes user instantly into Telegram HQ group
+            alert('Protocol Initiated. Welcome to the frontline, Advocate.');
+        });
+    </script>
+
+</body>
+</html>

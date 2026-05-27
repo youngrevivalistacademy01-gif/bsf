@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGF Outreaches & Seminars | Global Sanctuary</title>
+    <!-- Premium Cinematic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Brand Vector CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* 🎛️ DESIGN TOKENS */
+        :root {
+            --bg-void: #040405;
+            --card-glass: rgba(14, 14, 17, 0.75);
+            --text-pure: #ffffff;
+            --text-ghost: rgba(255, 255, 255, 0.4);
+            --neon-spirit: #00e5ff;
+            --neon-warfare: #ff3333;
+            --neon-glory: #ffd700;
+            --ff-heading: 'Syne', sans-serif;
+            --ff-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-pure);
+            font-family: var(--ff-body);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 🌌 BACKGROUND ANIMATING KINETIC DUST */
+        .cinema-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 51, 51, 0.03) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .aurora-pulse {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.03) 0%, transparent 60%);
+            top: -10%;
+            left: 20%;
+            animation: drift 15s infinite alternate ease-in-out;
+        }
+
+        /* 📱 HEADER NAVIGATION */
+        .seminar-nav {
+            position: relative;
+            z-index: 10;
+            padding: 24px 6%;
+        }
+
+        .exit-btn {
+            color: var(--text-ghost);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .exit-btn:hover {
+            color: var(--neon-spirit);
+        }
+
+        /* 🎬 MAIN TITLE HERO AREA */
+        .arena-hero {
+            position: relative;
+            z-index: 5;
+            padding: 30px 6% 10px 6%;
+            text-align: center;
+        }
+
+        .arena-tag {
+            color: var(--neon-spirit);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        .arena-title {
+            font-family: var(--ff-heading);
+            font-size: 2.4rem;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+
+        .arena-title span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--text-pure);
+        }
+
+        /* 🎚️ MODULE THEATER GRID (MOBILE FIRST) */
+        .theater-container {
+            position: relative;
+            z-index: 5;
+            padding: 40px 6%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            perspective: 1000px; /* Activates 3D space calculation on mobile */
+        }
+
+        .theater-card {
+            background: var(--card-glass);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 24px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* Dynamic Neon Edge Accents */
+        .theater-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--neon-accent, var(--neon-spirit));
+            opacity: 0.4;
+            transition: opacity 0.3s ease, height 0.4s ease;
+        }
+
+        /* Set specific brand color configurations via native CSS variables */
+        .theater-card.tbc { --neon-accent: var(--neon-spirit); }
+        .theater-card.eis { --neon-accent: var(--neon-warfare); }
+        .theater-card.arise { --neon-accent: var(--neon-glory); }
+
+        /* Typography Inside Cards */
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-pill {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--neon-accent);
+        }
+
+        .card-index {
+            font-family: var(--ff-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .card-name {
+            font-family: var(--ff-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            transition: transform 0.4s ease;
+        }
+
+        .card-subtext {
+            color: var(--neon-accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card-body {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Kinetic Footer Link Trigger */
+        .card-action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-pure);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .action-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-accent);
+            transition: all 0.4s ease;
+        }
+
+        /* 📱 PHONE KINETIC INTERACTION OVERRIDES */
+        .theater-card:active, .theater-card:hover {
+            transform: translateY(-5px) scale(1.01) rotateX(2deg);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .theater-card:active::before, .theater-card:hover::before {
+            opacity: 1;
+        }
+
+        .theater-card:active .action-circle, .theater-card:hover .action-circle {
+            background: var(--neon-accent);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-accent);
+            transform: rotate(-45deg);
+        }
+
+        /* 🔄 HARDWARE ACCELERATED CORE ANIMATIONS */
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(10%, 15%) scale(1.2); }
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.6; text-shadow: 0 0 0px rgba(0,229,255,0); }
+            100% { opacity: 1; text-shadow: 0 0 15px rgba(0,229,255,0.4); }
+        }
+
+        /* 🖥️ TABLET & SCREEN BREAKPOINTS */
+        @media (min-width: 768px) {
+            .arena-hero { padding: 60px 10% 20px 10%; }
+            .arena-title { font-size: 3.8rem; }
+            .theater-container {
+                padding: 40px 10%;
+                flex-direction: row; /* Elite horizontal spread on laptop viewports */
+            }
+            .theater-card {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 50px 35px;
+            }
+            .theater-card::before {
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 3px; /* Shifts glow orientation from sidebar to top header line */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌌 Ambient Cinema Canvas -->
+    <div class="cinema-bg">
+        <div class="aurora-pulse"></div>
+    </div>
+
+    <!-- Nav Return Engine -->
+    <nav class="seminar-nav">
+        <a href="index.html" class="exit-btn">
+            <i class="fa-solid fa-arrow-left-long"></i> Portal Base
+        </a>
+    </nav>
+
+    <!-- Header Portal Title -->
+    <header class="arena-hero">
+        <span class="arena-tag">BGF Global Outreaches</span>
+        <h1 class="arena-title">Strategic <span>Encounter</span> Environments</h1>
+    </header>
+
+    <!-- 🔮 The Theater Grid Platform -->
+    <main class="theater-container">
+
+        <!-- Outreach Card 1: TBC -->
+        <article class="theater-card tbc">
+            <div>
+                <div class="card-meta">
+                    <span class="card-pill">Prophetic Cohort</span>
+                    <span class="card-index">01</span>
+                </div>
+                <h2 class="card-name">TBC</h2>
+                <span class="card-subtext">The Believers Congress</span>
+                <p class="card-body">The ultimate structural blueprint collection. A deep-dive environment engineered to consolidate your foundation, reveal your spiritual identity parameters, and release strategic blueprints for end-time kingdom operations.</p>
+            </div>
+            <a href="https://t.me/+SoVSPhk5OjllMGFk" target="_blank" rel="noopener" class="card-action-link" aria-label="Enter TBC Gateway">
+                <span>JOIN US</span>
+                <div class="action-circle">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+        </article>
+
+        <!-- Outreach Card 2: EIS -->
+        <article class="theater-card eis">
+            <div>
+                <div class="card-meta">
+                    <span class="card-pill">Scriptural Warfare</span>
+                    <span class="card-index">02</span>
+                </div>
+                <h2 class="card-name">EIS</h2>
+                <span class="card-subtext">Intensive Warfare Exposure</span>
+                <p class="card-body">A battlefield for structural mind reconstruction. High-caliber scriptural deployment specifically targeted to intercept, isolate, and systematically incinerate generational strongholds and modern fleshly patterns.</p>
+            </div>
+            <a href="https://t.me/+SoVSPhk5OjllMGFk" target="_blank" rel="noopener" class="card-action-link" aria-label="Enter EIS Arena">
+                <span>JOIN US</span>
+                <div class="action-circle">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+        </article>
+
+        <!-- Outreach Card 3: ARISE GIRL -->
+        <article class="theater-card arise">
+            <div>
+                <div class="card-meta">
+                    <span class="card-pill">Sanctuary Cohort</span>
+                    <span class="card-index">03</span>
+                </div>
+                <h2 class="card-name">Arise Girl</h2>
+                <span class="card-subtext">Sanctuary Seminars</span>
+                <p class="card-body">An elite and strictly fortified territory curated for the young woman. Formulated to neutralize deceptive cultural matrices, restore pristine identity alignment, and activate raw prophetic power and purity.</p>
+            </div>
+            <a href="https://t.me/+SoVSPhk5OjllMGFk" target="_blank" rel="noopener" class="card-action-link" aria-label="Enter Arise Girl Vault">
+                <span>JOIN US</span><div class="action-circle">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+        </article>
+
+    </main>
+
+</body>
+</html>    

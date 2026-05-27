@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Healing Room | BGF</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Brand Icons for Razor-Sharp Vector Logos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        /* 🎨 CORE DESIGN TOKENS */
+        :root {
+            --bg-dark: #070708;
+            --bg-card: rgba(20, 20, 22, 0.6);
+            --border-glow: rgba(0, 229, 255, 0.15);
+            --text-pure: #ffffff;
+            --text-muted: #a3a3a3;
+            --neon-spirit: #00e5ff;
+            --neon-warfare: #ff3333;
+            --ff-heading: 'Syne', sans-serif;
+            --ff-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent; /* Clean mobile clicking */
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-pure);
+            font-family: var(--ff-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 40px;
+        }
+
+        /* 📱 MOBILE RESPONSIVE HEADER */
+        .header-nav {
+            padding: 24px 6%;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-btn {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: var(--neon-spirit);
+        }
+
+        /* 🌟 HEALING ROOM HERO */
+        .healing-hero {
+            padding: 40px 6% 20px 6%;
+            text-align: center;
+        }
+
+        .healing-title {
+            font-family: var(--ff-heading);
+            font-size: 2.5rem;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .healing-title span {
+            color: var(--neon-spirit);
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+        }
+
+        .healing-tagline {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* 🕊️ EXECUTIVE DIRECTOR ENCOURAGEMENT SECTION */
+        .director-section {
+            margin: 40px 6%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column; /* Mobile first vertical stack */
+            align-items: center;
+            gap: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .director-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .director-image-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-spirit);
+            padding: 4px;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+            flex-shrink: 0;
+        }
+
+        .director-image-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #1a1a1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .director-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .director-info {
+            text-align: center;
+        }
+
+        .director-meta {
+            margin-bottom: 12px;
+        }
+
+        .director-name {
+            font-family: var(--ff-heading);
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .director-title {
+            font-size: 0.75rem;
+            color: var(--neon-spirit);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .director-message {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* 🛡️ CATEGORIES OF BATTLE & TRIUMPH */
+        .battle-domains {
+            padding: 20px 6%;
+        }
+
+        .domain-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Clean 2-column mobile structure */
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .domain-tag {
+            background-color: #111113;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .domain-tag:active {
+            border-color: var(--neon-warfare);
+            background-color: rgba(255, 51, 51, 0.05);
+        }
+
+        /* ⚡ PORTAL INTERACTION ACTION BUTTONS (CTAs) */
+        .action-container {
+            padding: 30px 6% 10px 6%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .action-card {
+            background: rgba(15, 15, 17, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.2s ease, border-color 0.3s ease;
+        }
+
+        .action-card.share {
+            border-left: 3px solid var(--neon-spirit);
+        }
+
+        .action-card.seek {
+            border-left: 3px solid var(--neon-warfare);
+        }
+
+        .action-card:active {
+            transform: scale(0.98);
+        }
+
+        .action-card h4 {
+            font-family: var(--ff-heading);
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .action-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn-spirit {
+            background-color: var(--text-pure);
+            color: var(--bg-dark);
+        }
+
+        .action-btn-warfare {
+            background-color: transparent;
+            border: 1px solid var(--neon-warfare);
+            color: var(--text-pure);
+        }
+
+        /* 📱 CONNECT WITH US SECTION (SOCIAL FOOTER) */
+        .social-footer {
+            padding: 40px 6%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            margin-top: 30px;
+        }
+
+        .social-title {
+            font-family: var(--ff-heading);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .social-icons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .social-icon-link {
+            color: var(--text-muted);
+            font-size: 1.8rem; /* Large tactile hit target for mobile fingers */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        /* High-fidelity custom color accents when interacted with */
+        .social-icon-link.facebook:active, .social-icon-link.facebook:hover { color: #1877F2; transform: translateY(-3px); }
+        .social-icon-link.instagram:active, .social-icon-link.instagram:hover { color: #E1306C; transform: translateY(-3px); }
+        .social-icon-link.tiktok:active, .social-icon-link.tiktok:hover { color: #00F2FE; transform: translateY(-3px); }
+        .social-icon-link.telegram:active, .social-icon-link.telegram:hover { color: #0088cc; transform: translateY(-3px); }
+
+        /* 🖥️ TABLET & DESKTOP SCALE RESPONSIVENESS */
+        @media (min-width: 768px) {
+            .healing-hero { padding: 60px 10% 30px 10%; }
+            .healing-title { font-size: 3.5rem; }
+            .director-section {
+                flex-direction: row;
+                padding: 40px;
+                margin: 40px 10%;
+                gap: 40px;
+            }
+            .director-info { text-align: left; }
+            .director-meta { margin-bottom: 8px; }
+            .battle-domains, .action-container, .social-footer { padding: 20px 10%; }
+            .domain-grid { grid-template-columns: repeat(4, 1fr); }
+            .action-container { flex-direction: row; }
+            .action-card { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+            .social-icon-link { font-size: 2rem; } /* Slightly larger for desktop grids */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav Bar / Return Sequence -->
+    <nav class="header-nav">
+        <a href="index.html" class="back-btn">
+            ← HOME 
+        </a>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="healing-hero">
+        <h1 class="healing-title">The <span>Healing Room</span></h1>
+        <p class="healing-tagline">A digital sanctuary where transparency breaks chains and the Word initiates absolute transformation.</p>
+    </header>
+
+    <!-- 🕊️ Executive Director Encouragement Section -->
+    <section class="director-section">
+        <div class="director-image-container">
+            <div class="director-image-placeholder">
+                <!-- Replace 'director.jpg' with your actual asset path -->
+                <img src="mo.jpg" alt="Morayo Joe">
+            </div>
+        </div>
+        <div class="director-info">
+            <div class="director-meta">
+                <h3 class="director-name">Morayo Joe</h3>
+                <span class="director-title">Executive Director, BGF</span>
+            </div>
+            <p class="director-message">
+                "There is no shadow dark enough to block out the light of grace. No matter the weight of the secret, the addiction, or the pain you carry, this space was built for your redemption. God's Word does not condemn—it reconstructs. Take off the mask; healing waits on the other side of your willingness."
+            </p>
+        </div>
+    </section>
+
+    <!-- 🛡️ Focus Domains -->
+    <section class="battle-domains">
+        <div class="domain-grid">
+            <div class="domain-tag">Rape / Trauma</div>
+            <div class="domain-tag">Drug Addiction</div>
+            <div class="domain-tag">Pornography</div>
+            <div class="domain-tag">Alcohol Abuse</div>
+            <div class="domain-tag">Gambling</div>
+            <div class="domain-tag">Flesh Impulses</div>
+        </div>
+    </section>
+
+    <!-- ⚡ Dual Portal Action Links (Wired to Telegram Group) -->
+    <section class="action-container">
+        
+        <!-- Portal 1: Share Story -->
+        <div class="action-card share">
+            <div>
+                <h4>Share Your Story</h4>
+                <p>Your vulnerability might become another person's blueprint for deliverance. Step out of anonymity safely.</p>
+            </div>
+            <a href="https://t.me/+SoVSPhk5OjllMGFk" target="_blank" rel="noopener" class="action-btn action-btn-spirit">Initiate Advocacy</a>
+        </div>
+
+        <!-- Portal 2: Seek Help -->
+        <div class="action-card seek">
+            <div>
+                <h4>Seek Urgent Help</h4>
+                <p>Connect immediately with counselors and premium intercessors dedicated to your complete mental renewal.</p>
+            </div>
+            <a href="https://t.me/+SoVSPhk5OjllMGFk" target="_blank" rel="noopener" class="action-btn action-btn-warfare">Enter Counseling</a>
+        </div>
+
+    </section>
+
+    <!-- 📱 CONNECT WITH US (SOCIAL MEDIA VECTOR PORTALS) -->
+    <footer class="social-footer">
+        <h4 class="social-title">Connect With Us</h4>
+        <div class="social-icons-container">
+            <!-- Facebook -->
+            <a href="fb://profile/61555053736919" target="_blank" rel="noopener" class="social-icon-link facebook" aria-label="Facebook Link">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/blackspotglobalfoundation/profilecard/?igsh=dTU2dW15NzNoaW4w" target="_blank" rel="noopener" class="social-icon-link instagram" aria-label="Instagram Link">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@thehealingroom360?_t=8r9VFuFEky6&_r=1" target="_blank" rel="noopener" class="social-icon-link tiktok" aria-label="TikTok Link">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <!-- Telegram -->
+            <a href="https://t.me/+SoVSPhk5OjllMGFk" target="_blank" rel="noopener" class="social-icon-link telegram" aria-label="Telegram Link">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
